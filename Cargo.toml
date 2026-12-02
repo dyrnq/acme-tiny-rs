@@ -50,10 +50,11 @@ x509-parser = "0.18"
 der = "0.8"
 
 # Date/time parsing for ARI renewal windows (RFC 3339 / ISO 8601).
-# jiff 1.0 is required by env_logger 0.11.12 (jiff = "^1.0.1"). The only
+# jiff 1.x is required by env_logger 0.11.12 (jiff = "^1.0.1"). The only
 # API we use is Timestamp::from_str / Timestamp::as_second, and jiff 1.0's
 # breaking changes (Zoned -> ZonedDateTime, fallible Timestamp -> SystemTime
-# conversions, sealed ToSpan, ...) don't touch either of them.
+# conversions, sealed ToSpan, ...) don't touch either of them. 1.1 is a minor
+# release inside the same major, so it doesn't break anything either.
 jiff = { version = "1", default-features = false, features = ["std"] }
 
 # Serde for JSON
